@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Last Bus · Tidebound</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header><div class="brand"><i class="logo" aria-hidden="true"><svg viewBox="0 0 36 36"><rect x="5" y="3" width="26" height="27" rx="6"/><path d="M10 33v-6m16 6v-6" stroke="currentColor" stroke-width="4"/><path d="M8 10h20v10H8zm3-4h14v2H11zM9 23h4v3H9zm14 0h4v3h-4z" fill="#092134"/></svg></i> LAST BUS <small>TIDEBOUND</small></div>
+<div class="box"><button id="audio" aria-label="Sound toggle" title="Sound on or off">SOUND ON</button><button id="how">HOW TO PLAY</button></div></header>
+<section class="hero"><canvas id="sky" width="1560" height="396" aria-hidden="true"></canvas><div class="mist"></div><div id="rain"></div>
+<div class="district"><span id="shift"></span><h1></h1><div id="sub"></div></div>
+<div id="clock"><div id="time"></div><div id="timer"></div></div></section>
+<div class="game">
+<div class="map">
+<div id="board"><canvas id="roads" width="1440" height="864" aria-label="Route map"></canvas><div id="targets"></div><div class="ending" hidden><div><p id="winStamp"></p><strong id="winText"></strong><p id="winInfo"></p><div class="box"><button id="again">Replay</button><button class="hot" id="next">Next route →</button></div></div></div></div>
+<div class="caption"><span><b>●</b> Next move</span><span><b class="pass">●</b> Rider</span><span id="hazard"><b>◆</b> Switch</span><span id="tide"><b>④</b> Last safe turn</span><span><b class="home">▣</b> Depot</span></div>
+</div>
+<aside>
+<div class="routebar"><span>Night routes</span><div id="routes" aria-label="Choose a district"></div></div>
+<div id="status"><div><label>ON BOARD</label><strong id="counter"></strong></div><div><label>BEST ROUTE</label><strong id="par"></strong></div><div><label id="glab"></label><strong id="gate"></strong></div></div>
+<div class="roster" id="roster"></div>
+<div class="radio" role="status" aria-live="polite"><label id="from"></label><p id="voice"></p></div>
+<div class="box tools"><button id="undo" title="Undo (Z)">↶ Undo</button><button id="reset" title="Restart (R)">Restart</button><button id="hint" title="Request a route hint (H)">Hint <span>↗</span></button></div>
+</aside>
+</div>
+<footer><span>HARBOR TRANSIT　 /　 夜班公車</span><span>Arrow keys to drive　·　Z undo　·　H hint</span></footer>
+</main>
+<dialog><label>NIGHT SERVICE &nbsp; / &nbsp; Driver's guide</label><h2>Get everyone home.</h2><p>Each block takes one minute. Tap a bright ring next to the yellow bus, or press an arrow key. Pick up every rider before pulling into the striped depot.</p><p><b>Rising tide</b> · A blue number is the last turn you can cross. After that, the street floods.</p><p><b>Switches</b> · Drive onto a purple diamond to flip all gates between A and B. Only the matching letters let you through.</p><p>Undo as often as you like. A hint finds the next step of a shortest safe route. Match the best time without hints for a gold ticket.</p><button class="hot" id="close">Back to the bus →</button></dialog>
+<script src="harbor.js"></script><script src="route.js"></script><script src="app.js"></script>
+</body></html>
